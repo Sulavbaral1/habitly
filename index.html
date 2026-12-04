@@ -11,7 +11,6 @@
 
     <title>Habitly | Build Better Habits</title>
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
@@ -20,16 +19,12 @@
       rel="stylesheet"
     />
 
-    <!-- Main CSS -->
     <link rel="stylesheet" href="style.css" />
-
-    <!-- Main JavaScript -->
     <script src="script.js" defer></script>
   </head>
 
   <body>
-    <!-- ================= HEADER ================= -->
-
+    <!-- HEADER -->
     <header class="header">
       <div class="header-content">
         <a href="#" class="logo">
@@ -45,26 +40,21 @@
     </header>
 
     <main class="dashboard">
-      <!-- ================= DAILY QUOTE ================= -->
-
+      <!-- DAILY QUOTE -->
       <section class="quote-section" aria-label="Daily inspiration">
         <div class="quote-icon">💬</div>
 
         <div class="quote-content">
           <p class="quote-label">DAILY INSPIRATION</p>
-
           <p id="quoteText" aria-live="polite">Loading...</p>
-
           <span id="quoteAuthor"></span>
         </div>
       </section>
 
-      <!-- ================= WELCOME SECTION ================= -->
-
+      <!-- WELCOME -->
       <section class="welcome-section">
         <div>
           <p class="eyebrow">YOUR PERSONAL HABIT TRACKER</p>
-
           <h1>Build better habits.</h1>
 
           <p class="welcome-text">
@@ -75,69 +65,74 @@
         <div class="welcome-emoji">✨</div>
       </section>
 
-      <!-- ================= SUMMARY STATISTICS ================= -->
-
+      <!-- SUMMARY STATISTICS -->
       <section class="stats-section" aria-label="Habit summary">
-        <!-- Daily Progress -->
-
         <div class="stat-card">
           <div class="stat-top">
             <span class="stat-icon teal-bg">✓</span>
-
-            <span class="stat-label"> Daily Progress </span>
+            <span class="stat-label">Daily Progress</span>
           </div>
 
           <h2 id="doneTodayStat">0/0</h2>
-
           <p>Habits completed today</p>
         </div>
-
-        <!-- Best Streak -->
 
         <div class="stat-card">
           <div class="stat-top">
             <span class="stat-icon orange-bg">🔥</span>
-
-            <span class="stat-label"> Best Streak </span>
+            <span class="stat-label">Best Streak</span>
           </div>
 
-          <h2>12 <span class="stat-unit">days</span></h2>
-
-          <p>Your personal best streak</p>
+          <h2 id="bestStreakStat">0 <span class="stat-unit">days</span></h2>
+          <p>Highest current streak</p>
         </div>
-
-        <!-- Weekly Progress -->
 
         <div class="stat-card">
           <div class="stat-top">
             <span class="stat-icon purple-bg">📈</span>
-
-            <span class="stat-label"> This Week </span>
+            <span class="stat-label">This Week</span>
           </div>
 
-          <h2>78<span class="stat-unit">%</span></h2>
-
+          <h2 id="thisWeekStat">0<span class="stat-unit">%</span></h2>
           <p>Weekly completion rate</p>
         </div>
       </section>
 
-      <!-- ================= HABITS SECTION ================= -->
+      <!-- WEEKLY PROGRESS CHART -->
+      <section class="weekly-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR WEEKLY PERFORMANCE</p>
+            <h2>Weekly Progress</h2>
+          </div>
 
+          <span class="weekly-chart-label">Last 7 days</span>
+        </div>
+
+        <div
+          class="weekly-chart"
+          id="weeklyChart"
+          role="img"
+          aria-label="Habit completion percentages over the last seven days"
+        >
+          <!-- JavaScript generates the chart bars here -->
+        </div>
+      </section>
+
+      <!-- HABITS SECTION -->
       <section class="habits-section">
         <div class="section-heading">
           <div>
             <p class="eyebrow">STAY CONSISTENT</p>
-
             <h2>Today's Habits</h2>
           </div>
 
-          <span class="habit-count"> 0 Habits </span>
+          <span class="habit-count" id="habitCount">0 Habits</span>
         </div>
 
         <!-- ADD HABIT FORM -->
-
         <form id="habitForm" class="habit-form">
-          <label for="habitInput"> Create a new habit </label>
+          <label for="habitInput">Create a new habit</label>
 
           <div class="habit-input-row">
             <input
@@ -152,7 +147,6 @@
           </div>
 
           <!-- EMOJI PICKER -->
-
           <div class="emoji-picker">
             <span>Choose an emoji:</span>
 
@@ -237,26 +231,51 @@
             </button>
           </div>
 
-          <!-- VALIDATION MESSAGE -->
-
           <p id="formMessage" class="form-message" aria-live="polite"></p>
         </form>
 
-        <!-- DYNAMIC HABIT CARDS -->
+        <!-- HABIT FILTERS -->
+        <div class="habit-filters" aria-label="Filter habits">
+          <button
+            type="button"
+            class="filter-btn active"
+            data-filter="all"
+            aria-pressed="true"
+          >
+            All
+          </button>
 
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter="done"
+            aria-pressed="false"
+          >
+            Done Today
+          </button>
+
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter="pending"
+            aria-pressed="false"
+          >
+            Pending
+          </button>
+        </div>
+
+        <!-- DYNAMIC HABIT CARDS -->
         <div class="habits-grid" id="habitsGrid" aria-live="polite"></div>
       </section>
     </main>
 
-    <!-- ================= FOOTER ================= -->
-
+    <!-- FOOTER -->
     <footer class="footer">
       <p>
         Built with the CodGen Frontend Internship |
-
-        <a href="https://codgen.in/" target="_blank" rel="noopener noreferrer">
-          codgen.in
-        </a>
+        <a href="https://codgen.in/" target="_blank" rel="noopener noreferrer"
+          >codgen.in</a
+        >
       </p>
     </footer>
   </body>
